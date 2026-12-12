@@ -1,0 +1,23 @@
+{
+  "name": "vowspace",
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "dev:api": "uv --directory apps/api run uvicorn app.main:app --reload --port 8000",
+    "test:api": "uv --directory apps/api run pytest",
+    "lint:api": "uv --directory apps/api run ruff check .",
+    "gen:types": "npm run gen --workspace=@vowspace/api-types"
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0",
+    "turbo": "^2.11.14"
+  }
+}
