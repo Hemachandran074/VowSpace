@@ -72,25 +72,23 @@ A scene is stored as a declarative JSON graph, never as a baked model. It holds:
 - Users sign in with email and password through Supabase Auth. The JWT carries the tenant claim that row-level security reads.
 - Each business is a tenant. Every table is protected by row-level security, and queries without an authenticated organization context are rejected.
 - Clients have no accounts. They enter through share links with a 256-bit random token that is stored only as a hash, and an optional 4–6 digit PIN. After 5 failed PIN attempts within 15 minutes the link is locked out. Links expire and can be revoked.
-- Only Platform Administrators manage the master catalog and organizations.
+- Only workspace members with appropriate roles (`owner`, `admin`, `designer`, `member`) access organization data; only `owner` and `admin` manage workspace settings, members, and asset archiving. Workspace members can upload certified `.glb` assets via signed URLs validated for `glTF` magic bytes.
 - Edit locks: opening a design issues a 60-second renewable heartbeat lock. Other users get read-only mode with the active editor shown. Business Owners can break a stale lock.
 
-| Capability | Platform Admin | Business Owner | Decorator | Team Member | Client |
+| Capability | Owner | Admin | Designer | Member | Client |
 | --- | --- | --- | --- | --- | --- |
-| Manage master 3D asset catalog | Yes | No | No | No | No |
-| Manage organizations and tenancy | Yes | No | No | No | No |
-| Manage workspace settings, branding, team | No | Yes | No | No | No |
-| Delete projects and clients | No | Yes | No | No | No |
-| Create and edit venues, scenes, events | No | Yes | Yes | No | No |
-| Configure element permissions, issue links | No | Yes | Yes | No | No |
-| View projects, post internal comments | No | Yes | Yes | Yes | No |
+| Manage workspace settings, branding, team | Yes | Yes | No | No | No |
+| Archive/delete clients and catalog assets | Yes | Yes | No | No | No |
+| Upload `.glb` 3D assets & thumbnails | Yes | Yes | Yes | Yes | No |
+| Create and edit venues, scenes, events | Yes | Yes | Yes | Yes | No |
+| Configure element permissions, issue links | Yes | Yes | Yes | Yes | No |
 | View 3D scene, edit permitted items, approve | No | No | No | No | Yes |
 
 ## Invariants
 
 1. Every table has row-level security, and no query runs without an authenticated organization context.
 2. Spatial data and asset bounding boxes are stored in meters. Feet and inches exist only in the interface.
-3. Only certified catalog assets render. Decorator uploads of 3D files are disabled in v1.0.
+3. Uploaded 3D models must be `.glb` (verified by `glTF` magic bytes) under 50 MB and stored in private Storage buckets scoped by `org_id`.
 4. Assets flagged `is_test_asset` never appear in production catalog queries.
 5. Scenes are declarative JSON referencing catalog IDs, never baked models.
 6. A client's changes never overwrite the master design; they are saved as a Client Proposal.

@@ -26,3 +26,11 @@ class HealthData(BaseModel):
     """Health check response payload."""
 
     status: Literal["ok"]
+
+
+class SignedUploadResponse(BaseModel):
+    """Signed upload URL payload for private Supabase Storage."""
+
+    signed_upload_url: str
+    path: str
+    expires_in_seconds: int = 900

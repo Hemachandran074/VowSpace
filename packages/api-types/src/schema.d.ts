@@ -24,13 +24,809 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Me
+         * @description Return authenticated user profile and workspace memberships.
+         */
+        get: operations["read_me_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Patch Me
+         * @description Update profile fields for the authenticated user.
+         */
+        patch: operations["patch_me_me_patch"];
+        trace?: never;
+    };
+    "/me/avatar-upload-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Avatar Upload Url
+         * @description Create a signed upload URL for a user avatar image.
+         */
+        post: operations["avatar_upload_url_me_avatar_upload_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Workspaces
+         * @description List workspaces the current user belongs to.
+         */
+        get: operations["list_workspaces_workspaces_get"];
+        put?: never;
+        /**
+         * Create Workspace
+         * @description Create an organization and assign the creator as owner.
+         */
+        post: operations["create_workspace_workspaces_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Current Workspace
+         * @description Return details for the active workspace.
+         */
+        get: operations["read_current_workspace_workspaces_current_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Patch Current Workspace
+         * @description Update settings for the active workspace (owner/admin only).
+         */
+        patch: operations["patch_current_workspace_workspaces_current_patch"];
+        trace?: never;
+    };
+    "/workspaces/current/logo-upload-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Logo Upload Url
+         * @description Create a signed upload URL for the workspace logo (owner/admin only).
+         */
+        post: operations["logo_upload_url_workspaces_current_logo_upload_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/asset-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Asset Categories
+         * @description List available 3D asset categories.
+         */
+        get: operations["list_asset_categories_asset_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Assets
+         * @description List ready catalog and workspace 3D assets.
+         */
+        get: operations["list_assets_assets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/assets/upload-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Asset Upload Url
+         * @description Create a pending .glb asset record and signed Storage upload URL.
+         */
+        post: operations["create_asset_upload_url_assets_upload_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/assets/{asset_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complete Asset Upload
+         * @description Verify uploaded .glb object magic bytes and size, then mark ready.
+         */
+        post: operations["complete_asset_upload_assets__asset_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/assets/{asset_id}/thumbnail-upload-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Thumbnail Upload Url
+         * @description Create a signed upload URL for a browser-captured 3D thumbnail.
+         */
+        post: operations["create_thumbnail_upload_url_assets__asset_id__thumbnail_upload_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/assets/{asset_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Asset
+         * @description Fetch asset details and a 15-minute signed GLB download URL.
+         */
+        get: operations["read_asset_assets__asset_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Asset
+         * @description Archive a workspace 3D asset (owner/admin only).
+         */
+        delete: operations["delete_asset_assets__asset_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Patch Asset
+         * @description Update editable metadata on a workspace 3D asset.
+         */
+        patch: operations["patch_asset_assets__asset_id__patch"];
+        trace?: never;
+    };
+    "/venues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Venues
+         * @description List parametric venues in the active workspace.
+         */
+        get: operations["list_venues_venues_get"];
+        put?: never;
+        /**
+         * Create Venue
+         * @description Create a parametric venue.
+         */
+        post: operations["create_venue_venues_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/venues/{venue_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Venue
+         * @description Get a single parametric venue.
+         */
+        get: operations["read_venue_venues__venue_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Patch Venue
+         * @description Update venue dimensions, lighting preset, or structural elements.
+         */
+        patch: operations["patch_venue_venues__venue_id__patch"];
+        trace?: never;
+    };
+    "/events/{event_id}/designs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Event Designs
+         * @description List designs for an event.
+         */
+        get: operations["list_event_designs_events__event_id__designs_get"];
+        put?: never;
+        /**
+         * Create Event Design
+         * @description Create a design iteration for an event.
+         */
+        post: operations["create_event_design_events__event_id__designs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/designs/{design_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Design
+         * @description Read design metadata.
+         */
+        get: operations["read_design_designs__design_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/designs/{design_id}/scene": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Design Scene
+         * @description Load the declarative JSON scene graph for a design.
+         */
+        get: operations["read_design_scene_designs__design_id__scene_get"];
+        /**
+         * Put Design Scene
+         * @description Save or autosave the declarative JSON scene graph.
+         */
+        put: operations["put_design_scene_designs__design_id__scene_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/designs/{design_id}/share-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Share Links
+         * @description List share links issued for a design.
+         */
+        get: operations["list_share_links_designs__design_id__share_links_get"];
+        put?: never;
+        /**
+         * Create Share Link
+         * @description Create a token-hashed client share link with optional PIN.
+         */
+        post: operations["create_share_link_designs__design_id__share_links_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/share-links/{link_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Revoke Share Link
+         * @description Revoke a client share link immediately.
+         */
+        delete: operations["revoke_share_link_share_links__link_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portal/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Portal Design
+         * @description Public token-gated endpoint returning the client portal scene.
+         */
+        get: operations["read_portal_design_portal__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/portal/{token}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve Portal Design
+         * @description Public client approval or change-request submission with immutable audit trail.
+         */
+        post: operations["approve_portal_design_portal__token__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ApiResponse[ApprovalOut] */
+        ApiResponse_ApprovalOut_: {
+            data: components["schemas"]["ApprovalOut"];
+        };
+        /** ApiResponse[AssetDetailOut] */
+        ApiResponse_AssetDetailOut_: {
+            data: components["schemas"]["AssetDetailOut"];
+        };
+        /** ApiResponse[AssetListOut] */
+        ApiResponse_AssetListOut_: {
+            data: components["schemas"]["AssetListOut"];
+        };
+        /** ApiResponse[AssetOut] */
+        ApiResponse_AssetOut_: {
+            data: components["schemas"]["AssetOut"];
+        };
+        /** ApiResponse[AssetUploadUrlOut] */
+        ApiResponse_AssetUploadUrlOut_: {
+            data: components["schemas"]["AssetUploadUrlOut"];
+        };
+        /** ApiResponse[DesignOut] */
+        ApiResponse_DesignOut_: {
+            data: components["schemas"]["DesignOut"];
+        };
+        /** ApiResponse[DesignSceneOut] */
+        ApiResponse_DesignSceneOut_: {
+            data: components["schemas"]["DesignSceneOut"];
+        };
         /** ApiResponse[HealthData] */
         ApiResponse_HealthData_: {
             data: components["schemas"]["HealthData"];
+        };
+        /** ApiResponse[MeOut] */
+        ApiResponse_MeOut_: {
+            data: components["schemas"]["MeOut"];
+        };
+        /** ApiResponse[PortalDesignOut] */
+        ApiResponse_PortalDesignOut_: {
+            data: components["schemas"]["PortalDesignOut"];
+        };
+        /** ApiResponse[ShareLinkCreatedOut] */
+        ApiResponse_ShareLinkCreatedOut_: {
+            data: components["schemas"]["ShareLinkCreatedOut"];
+        };
+        /** ApiResponse[ShareLinkOut] */
+        ApiResponse_ShareLinkOut_: {
+            data: components["schemas"]["ShareLinkOut"];
+        };
+        /** ApiResponse[SignedUploadResponse] */
+        ApiResponse_SignedUploadResponse_: {
+            data: components["schemas"]["SignedUploadResponse"];
+        };
+        /** ApiResponse[UserProfileOut] */
+        ApiResponse_UserProfileOut_: {
+            data: components["schemas"]["UserProfileOut"];
+        };
+        /** ApiResponse[VenueOut] */
+        ApiResponse_VenueOut_: {
+            data: components["schemas"]["VenueOut"];
+        };
+        /** ApiResponse[WorkspaceOut] */
+        ApiResponse_WorkspaceOut_: {
+            data: components["schemas"]["WorkspaceOut"];
+        };
+        /** ApiResponse[list[AssetCategoryOut]] */
+        ApiResponse_list_AssetCategoryOut__: {
+            /** Data */
+            data: components["schemas"]["AssetCategoryOut"][];
+        };
+        /** ApiResponse[list[DesignOut]] */
+        ApiResponse_list_DesignOut__: {
+            /** Data */
+            data: components["schemas"]["DesignOut"][];
+        };
+        /** ApiResponse[list[ShareLinkOut]] */
+        ApiResponse_list_ShareLinkOut__: {
+            /** Data */
+            data: components["schemas"]["ShareLinkOut"][];
+        };
+        /** ApiResponse[list[VenueOut]] */
+        ApiResponse_list_VenueOut__: {
+            /** Data */
+            data: components["schemas"]["VenueOut"][];
+        };
+        /** ApiResponse[list[WorkspaceSummaryOut]] */
+        ApiResponse_list_WorkspaceSummaryOut__: {
+            /** Data */
+            data: components["schemas"]["WorkspaceSummaryOut"][];
+        };
+        /**
+         * ApprovalOut
+         * @description Immutable approval audit record.
+         */
+        ApprovalOut: {
+            /** Id */
+            id: string;
+            /** Design Id */
+            design_id: string;
+            /** Client Name */
+            client_name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "approved" | "changes_requested";
+            /** Approved At */
+            approved_at: string;
+        };
+        /**
+         * AssetCategoryOut
+         * @description 3D asset catalog category.
+         */
+        AssetCategoryOut: {
+            /** Id */
+            id: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Sort Order */
+            sort_order: number;
+        };
+        /**
+         * AssetCompleteRequest
+         * @description Calibration metadata finalized after Storage upload succeeds.
+         */
+        AssetCompleteRequest: {
+            /** Width M */
+            width_m: number;
+            /** Depth M */
+            depth_m: number;
+            /** Height M */
+            height_m: number;
+            /** Triangle Count */
+            triangle_count: number;
+            /**
+             * Price Usd
+             * @default 0
+             */
+            price_usd: number;
+        };
+        /**
+         * AssetDetailOut
+         * @description Asset detail including short-lived signed GLB URL.
+         */
+        AssetDetailOut: {
+            /** Id */
+            id: string;
+            /** Organization Id */
+            organization_id?: string | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Name */
+            name: string;
+            /** Description */
+            description?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "archived";
+            /** Storage Path */
+            storage_path: string;
+            /** Thumbnail Url */
+            thumbnail_url?: string | null;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Width M */
+            width_m: number;
+            /** Depth M */
+            depth_m: number;
+            /** Height M */
+            height_m: number;
+            /** Price Usd */
+            price_usd: number;
+            /** Triangle Count */
+            triangle_count: number;
+            /** Shape */
+            shape: string;
+            /** Glb Signed Url */
+            glb_signed_url?: string | null;
+            /**
+             * Signed Url Expires In Seconds
+             * @default 900
+             */
+            signed_url_expires_in_seconds: number;
+        };
+        /**
+         * AssetListOut
+         * @description Paginated asset catalog response.
+         */
+        AssetListOut: {
+            /** Items */
+            items: components["schemas"]["AssetOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Limit */
+            limit: number;
+        };
+        /**
+         * AssetOut
+         * @description 3D asset summary for catalog grids.
+         */
+        AssetOut: {
+            /** Id */
+            id: string;
+            /** Organization Id */
+            organization_id?: string | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Name */
+            name: string;
+            /** Description */
+            description?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "ready" | "archived";
+            /** Storage Path */
+            storage_path: string;
+            /** Thumbnail Url */
+            thumbnail_url?: string | null;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Width M */
+            width_m: number;
+            /** Depth M */
+            depth_m: number;
+            /** Height M */
+            height_m: number;
+            /** Price Usd */
+            price_usd: number;
+            /** Triangle Count */
+            triangle_count: number;
+            /** Shape */
+            shape: string;
+        };
+        /**
+         * AssetPatchRequest
+         * @description Editable asset catalog metadata.
+         */
+        AssetPatchRequest: {
+            /** Name */
+            name?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Width M */
+            width_m?: number | null;
+            /** Depth M */
+            depth_m?: number | null;
+            /** Height M */
+            height_m?: number | null;
+            /** Price Usd */
+            price_usd?: number | null;
+        };
+        /**
+         * AssetUploadUrlOut
+         * @description Signed upload target for direct browser-to-Storage GLB upload.
+         */
+        AssetUploadUrlOut: {
+            /** Asset Id */
+            asset_id: string;
+            /** Signed Upload Url */
+            signed_upload_url: string;
+            /** Path */
+            path: string;
+            /**
+             * Expires In Seconds
+             * @default 900
+             */
+            expires_in_seconds: number;
+        };
+        /**
+         * AssetUploadUrlRequest
+         * @description Request body for POST /assets/upload-url (.glb only, <= 50 MB).
+         */
+        AssetUploadUrlRequest: {
+            /** Filename */
+            filename: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Content Type */
+            content_type: string;
+            /** Category Id */
+            category_id?: string | null;
+            /** Name */
+            name?: string | null;
+        };
+        /**
+         * DesignCreateRequest
+         * @description Create a design iteration for an event.
+         */
+        DesignCreateRequest: {
+            /** Title */
+            title: string;
+            /** Venue Id */
+            venue_id?: string | null;
+            scene_graph?: components["schemas"]["SceneGraph"];
+        };
+        /**
+         * DesignOut
+         * @description Design metadata.
+         */
+        DesignOut: {
+            /** Id */
+            id: string;
+            /** Event Id */
+            event_id?: string | null;
+            /** Venue Id */
+            venue_id?: string | null;
+            /** Title */
+            title: string;
+            /** Version Number */
+            version_number: number;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "master" | "proposal";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "shared" | "approved";
+            /** Is Locked */
+            is_locked: boolean;
+        };
+        /**
+         * DesignSceneOut
+         * @description Design scene JSON payload.
+         */
+        DesignSceneOut: {
+            /** Design Id */
+            design_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "shared" | "approved";
+            scene_graph: components["schemas"]["SceneGraph"];
+            /** Updated At */
+            updated_at: string;
+        };
+        /**
+         * DesignScenePutRequest
+         * @description Autosave or manual save target for PUT /designs/{id}/scene.
+         */
+        DesignScenePutRequest: {
+            scene_graph: components["schemas"]["SceneGraph"];
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /**
          * HealthData
@@ -42,6 +838,507 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /**
+         * MeOut
+         * @description Bootstrap payload returned immediately after login.
+         */
+        MeOut: {
+            user: components["schemas"]["UserProfileOut"];
+            /** Workspaces */
+            workspaces: components["schemas"]["WorkspaceSummaryOut"][];
+        };
+        /**
+         * MePatchRequest
+         * @description Editable profile fields for PATCH /me.
+         */
+        MePatchRequest: {
+            /** Display Name */
+            display_name?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Avatar Url */
+            avatar_url?: string | null;
+        };
+        /**
+         * PortalApproveRequest
+         * @description Client approval or change-request payload.
+         */
+        PortalApproveRequest: {
+            /** Client Name */
+            client_name: string;
+            /**
+             * Status
+             * @default approved
+             * @enum {string}
+             */
+            status: "approved" | "changes_requested";
+            /** Pin */
+            pin?: string | null;
+            /** Notes */
+            notes?: string | null;
+            proposal_scene_graph?: components["schemas"]["SceneGraph"] | null;
+        };
+        /**
+         * PortalDesignOut
+         * @description Public client portal payload returned by GET /portal/{token}.
+         */
+        PortalDesignOut: {
+            /** Design Id */
+            design_id: string;
+            /** Title */
+            title: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "shared" | "approved";
+            /** Allow Client Color Swap */
+            allow_client_color_swap: boolean;
+            /** Pin Required */
+            pin_required: boolean;
+            /** Pin Verified */
+            pin_verified: boolean;
+            venue?: components["schemas"]["VenueOut"] | null;
+            scene_graph?: components["schemas"]["SceneGraph"] | null;
+            /** Asset Signed Urls */
+            asset_signed_urls?: {
+                [key: string]: string;
+            };
+        };
+        /**
+         * SceneGraph
+         * @description Declarative JSONB scene graph persisted on designs.
+         */
+        SceneGraph: {
+            /**
+             * Schema Version
+             * @default 1
+             */
+            schema_version: number;
+            /**
+             * Active Variant Id
+             * @default A
+             */
+            active_variant_id: string;
+            /**
+             * Palette Id
+             * @default marigold
+             * @enum {string}
+             */
+            palette_id: "marigold" | "blush" | "ivory" | "sky";
+            /**
+             * Lighting Preset
+             * @default evening
+             * @enum {string}
+             */
+            lighting_preset: "daylight" | "sunset" | "evening";
+            /**
+             * Snap To Grid
+             * @default true
+             */
+            snap_to_grid: boolean;
+            /**
+             * Allow Client Color Swap
+             * @default true
+             */
+            allow_client_color_swap: boolean;
+            /** Variants */
+            variants?: components["schemas"]["SceneVariant"][];
+            /** Objects */
+            objects?: components["schemas"]["SceneObject"][];
+            /** Saved Cameras */
+            saved_cameras?: {
+                [key: string]: unknown;
+            }[];
+        };
+        /**
+         * SceneObject
+         * @description Single placed 3D catalog asset inside a declarative scene graph.
+         */
+        SceneObject: {
+            /** Instance Id */
+            instance_id: string;
+            /** Asset Id */
+            asset_id: string;
+            /** Position */
+            position: [
+                number,
+                number,
+                number
+            ];
+            /** Rotation */
+            rotation: [
+                number,
+                number,
+                number
+            ];
+            /**
+             * Scale
+             * @default [
+             *       1,
+             *       1,
+             *       1
+             *     ]
+             */
+            scale: [
+                number,
+                number,
+                number
+            ];
+            /** Material Overrides */
+            material_overrides?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Allow Client Edit
+             * @default false
+             */
+            allow_client_edit: boolean;
+        };
+        /**
+         * SceneVariant
+         * @description Saved design variation (e.g. Option A Marigold).
+         */
+        SceneVariant: {
+            /** Id */
+            id: string;
+            /** Option Label */
+            option_label: string;
+            /**
+             * Palette Id
+             * @default marigold
+             * @enum {string}
+             */
+            palette_id: "marigold" | "blush" | "ivory" | "sky";
+            /**
+             * Lighting
+             * @default evening
+             * @enum {string}
+             */
+            lighting: "daylight" | "sunset" | "evening";
+            /**
+             * Quote Usd
+             * @default 0
+             */
+            quote_usd: number;
+        };
+        /**
+         * ShareLinkCreateRequest
+         * @description Create a token-hashed share link for the client portal.
+         */
+        ShareLinkCreateRequest: {
+            /**
+             * Expires In Days
+             * @default 14
+             */
+            expires_in_days: number;
+            /** Pin */
+            pin?: string | null;
+            /**
+             * Allow Client Color Swap
+             * @default true
+             */
+            allow_client_color_swap: boolean;
+        };
+        /**
+         * ShareLinkCreatedOut
+         * @description Returned once upon creation with the raw share token.
+         */
+        ShareLinkCreatedOut: {
+            /** Id */
+            id: string;
+            /** Design Id */
+            design_id: string;
+            /** Allow Client Color Swap */
+            allow_client_color_swap: boolean;
+            /** Has Pin */
+            has_pin: boolean;
+            /** Expires At */
+            expires_at: string;
+            /** Is Revoked */
+            is_revoked: boolean;
+            /** Created At */
+            created_at: string;
+            /** Token */
+            token: string;
+            /** Portal Path */
+            portal_path: string;
+        };
+        /**
+         * ShareLinkOut
+         * @description Share link metadata (never returns token_hash or pin_hash).
+         */
+        ShareLinkOut: {
+            /** Id */
+            id: string;
+            /** Design Id */
+            design_id: string;
+            /** Allow Client Color Swap */
+            allow_client_color_swap: boolean;
+            /** Has Pin */
+            has_pin: boolean;
+            /** Expires At */
+            expires_at: string;
+            /** Is Revoked */
+            is_revoked: boolean;
+            /** Created At */
+            created_at: string;
+        };
+        /**
+         * SignedUploadResponse
+         * @description Signed upload URL payload for private Supabase Storage.
+         */
+        SignedUploadResponse: {
+            /** Signed Upload Url */
+            signed_upload_url: string;
+            /** Path */
+            path: string;
+            /**
+             * Expires In Seconds
+             * @default 900
+             */
+            expires_in_seconds: number;
+        };
+        /**
+         * ThumbnailUploadUrlRequest
+         * @description Thumbnail upload request for an existing asset.
+         */
+        ThumbnailUploadUrlRequest: {
+            /** Filename */
+            filename: string;
+            /** Content Type */
+            content_type: string;
+        };
+        /**
+         * UploadFilenameRequest
+         * @description File metadata for requesting a signed avatar or logo upload URL.
+         */
+        UploadFilenameRequest: {
+            /** Filename */
+            filename: string;
+            /** Content Type */
+            content_type: string;
+        };
+        /**
+         * UserProfileOut
+         * @description Current authenticated user profile.
+         */
+        UserProfileOut: {
+            /** User Id */
+            user_id: string;
+            /** Email */
+            email?: string | null;
+            /** Display Name */
+            display_name?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Avatar Url */
+            avatar_url?: string | null;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
+        /**
+         * VenueCreateRequest
+         * @description Create a parametric venue.
+         */
+        VenueCreateRequest: {
+            /** Event Id */
+            event_id?: string | null;
+            /** Name */
+            name: string;
+            /** Length M */
+            length_m: number;
+            /** Width M */
+            width_m: number;
+            /** Height M */
+            height_m: number;
+            /**
+             * Capacity
+             * @default 200
+             */
+            capacity: number;
+            /**
+             * Is Outdoor Lawn
+             * @default false
+             */
+            is_outdoor_lawn: boolean;
+            /**
+             * Lighting Preset
+             * @default evening
+             * @enum {string}
+             */
+            lighting_preset: "daylight" | "sunset" | "evening";
+        };
+        /**
+         * VenueOut
+         * @description Parametric wedding venue dimensions in meters.
+         */
+        VenueOut: {
+            /** Id */
+            id: string;
+            /** Event Id */
+            event_id?: string | null;
+            /** Name */
+            name: string;
+            /** Length M */
+            length_m: number;
+            /** Width M */
+            width_m: number;
+            /** Height M */
+            height_m: number;
+            /** Capacity */
+            capacity: number;
+            /** Is Outdoor Lawn */
+            is_outdoor_lawn: boolean;
+            /**
+             * Lighting Preset
+             * @enum {string}
+             */
+            lighting_preset: "daylight" | "sunset" | "evening";
+            /** Elements Json */
+            elements_json?: {
+                [key: string]: unknown;
+            }[];
+        };
+        /**
+         * VenuePatchRequest
+         * @description Update venue parameters or structural elements.
+         */
+        VenuePatchRequest: {
+            /** Name */
+            name?: string | null;
+            /** Length M */
+            length_m?: number | null;
+            /** Width M */
+            width_m?: number | null;
+            /** Height M */
+            height_m?: number | null;
+            /** Capacity */
+            capacity?: number | null;
+            /** Is Outdoor Lawn */
+            is_outdoor_lawn?: boolean | null;
+            /** Lighting Preset */
+            lighting_preset?: ("daylight" | "sunset" | "evening") | null;
+            /** Elements Json */
+            elements_json?: {
+                [key: string]: unknown;
+            }[] | null;
+        };
+        /**
+         * WorkspaceCreateRequest
+         * @description Create a new workspace/organization on first login.
+         */
+        WorkspaceCreateRequest: {
+            /** Name */
+            name: string;
+            /**
+             * Unit Preference
+             * @default metric
+             * @enum {string}
+             */
+            unit_preference: "metric" | "imperial";
+            /**
+             * Default Currency
+             * @default USD
+             */
+            default_currency: string;
+        };
+        /**
+         * WorkspaceOut
+         * @description Active workspace details.
+         */
+        WorkspaceOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Logo Url */
+            logo_url?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Address */
+            address?: string | null;
+            /** Gst Number */
+            gst_number?: string | null;
+            /**
+             * Default Currency
+             * @default USD
+             */
+            default_currency: string;
+            /**
+             * Unit Preference
+             * @default metric
+             * @enum {string}
+             */
+            unit_preference: "metric" | "imperial";
+            /**
+             * Plan
+             * @default starter
+             */
+            plan: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "owner" | "admin" | "designer" | "member";
+        };
+        /**
+         * WorkspacePatchRequest
+         * @description Editable workspace fields for owner/admin.
+         */
+        WorkspacePatchRequest: {
+            /** Name */
+            name?: string | null;
+            /** Logo Url */
+            logo_url?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /** Address */
+            address?: string | null;
+            /** Gst Number */
+            gst_number?: string | null;
+            /** Default Currency */
+            default_currency?: string | null;
+            /** Unit Preference */
+            unit_preference?: ("metric" | "imperial") | null;
+        };
+        /**
+         * WorkspaceSummaryOut
+         * @description Workspace membership entry returned by /me and /workspaces.
+         */
+        WorkspaceSummaryOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "owner" | "admin" | "designer" | "member";
+            /**
+             * Unit Preference
+             * @default metric
+             * @enum {string}
+             */
+            unit_preference: "metric" | "imperial";
+            /**
+             * Default Currency
+             * @default USD
+             */
+            default_currency: string;
         };
     };
     responses: never;
@@ -68,6 +1365,994 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiResponse_HealthData_"];
+                };
+            };
+        };
+    };
+    read_me_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_MeOut_"];
+                };
+            };
+        };
+    };
+    patch_me_me_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MePatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_UserProfileOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    avatar_upload_url_me_avatar_upload_url_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadFilenameRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_SignedUploadResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_workspaces_workspaces_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_list_WorkspaceSummaryOut__"];
+                };
+            };
+        };
+    };
+    create_workspace_workspaces_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkspaceCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_WorkspaceOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_current_workspace_workspaces_current_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_WorkspaceOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_current_workspace_workspaces_current_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkspacePatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_WorkspaceOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    logo_upload_url_workspaces_current_logo_upload_url_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadFilenameRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_SignedUploadResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_asset_categories_asset_categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_list_AssetCategoryOut__"];
+                };
+            };
+        };
+    };
+    list_assets_assets_get: {
+        parameters: {
+            query?: {
+                category_id?: string | null;
+                search?: string | null;
+                page?: number;
+                limit?: number;
+            };
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_AssetListOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_asset_upload_url_assets_upload_url_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetUploadUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_AssetUploadUrlOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_asset_upload_assets__asset_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetCompleteRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_AssetOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_thumbnail_upload_url_assets__asset_id__thumbnail_upload_url_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ThumbnailUploadUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_SignedUploadResponse_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_asset_assets__asset_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_AssetDetailOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_asset_assets__asset_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_AssetOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_asset_assets__asset_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetPatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_AssetOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_venues_venues_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_list_VenueOut__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_venue_venues_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VenueCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_VenueOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_venue_venues__venue_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                venue_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_VenueOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    patch_venue_venues__venue_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                venue_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VenuePatchRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_VenueOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_event_designs_events__event_id__designs_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                event_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_list_DesignOut__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_event_design_events__event_id__designs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                event_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DesignCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_DesignOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_design_designs__design_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                design_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_DesignOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_design_scene_designs__design_id__scene_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                design_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_DesignSceneOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_design_scene_designs__design_id__scene_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                design_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DesignScenePutRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_DesignSceneOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_share_links_designs__design_id__share_links_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                design_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_list_ShareLinkOut__"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_share_link_designs__design_id__share_links_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                design_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareLinkCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_ShareLinkCreatedOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_share_link_share_links__link_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Workspace-Id"?: string | null;
+            };
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_ShareLinkOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_portal_design_portal__token__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Portal-Pin"?: string | null;
+            };
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_PortalDesignOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_portal_design_portal__token__approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortalApproveRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponse_ApprovalOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

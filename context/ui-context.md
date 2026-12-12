@@ -15,24 +15,27 @@ The client portal is mobile-first. It uses a light frame around a dark 3D viewpo
 
 All components must use these tokens. No hardcoded hex values. The editor overrides them under `[data-theme="studio"]`.
 
-| Role | CSS Variable | Light (dashboard, portal) | Dark (editor viewport) |
+| Role | CSS Variable | Light (dashboard, portal) | Dark (editor studio) |
 | --- | --- | --- | --- |
-| Page background | `--bg-base` | `#FAF8F6` | `#121115` |
-| Surface | `--bg-surface` | `#FFFFFF` | `#1C1A21` |
-| Primary text | `--text-primary` | `#241F28` | `#F2EFF4` |
-| Muted text | `--text-muted` | `#6A6370` | `#A29BAA` |
-| Primary accent | `--accent-primary` | `#7A2E5D` | `#D489B5` |
-| Border | `--border-default` | `#E6E0E4` | `#322F39` |
-| Error | `--state-error` | `#B3261E` | `#F28B82` |
-| Success | `--state-success` | `#2E7D4F` | `#7BCB98` |
+| Page background | `--bg-base` / `--studio-canvas` | `#FAF8F6` | `#0B0C0E` |
+| Surface | `--bg-surface` / `--studio-surface-low` | `#FFFFFF` | `#16171B` |
+| Container | `--studio-surface-container` | — | `#1B1C21` |
+| Container high | `--studio-surface-high` | — | `#23252B` |
+| Primary text | `--text-primary` / `--studio-on-surface` | `#241F28` | `#F1F2F4` |
+| Muted text | `--text-muted` / `--studio-on-surface-variant` | `#6A6370` | `#8D919B` |
+| Primary accent | `--accent-primary` / `--studio-primary` | `#7A2E5D` | `#F7C257` |
+| Secondary / Tertiary | `--studio-secondary` / `--studio-tertiary` | — | `#FFB4A1` / `#AECBFF` |
+| Border | `--border-default` / `--studio-outline-variant` | `#E6E0E4` | `#25272E` |
+| Error | `--state-error` / `--studio-error` | `#B3261E` | `#F87171` |
+| Success | `--state-success` / `--studio-success` | `#2E7D4F` | `#34D399` |
 
 ## Typography
 
 | Role | Font | Variable |
 | --- | --- | --- |
-| Headings | Fraunces | `--font-display` |
-| UI text | Geist Sans | `--font-sans` |
-| Code/mono | Geist Mono | `--font-mono` |
+| Headings / Display | Alata | `--font-display` |
+| UI text | Instrument Sans | `--font-sans` |
+| Code/mono | Spline Sans Mono | `--font-mono` |
 
 ## Border Radius
 

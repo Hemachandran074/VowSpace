@@ -4,23 +4,24 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Boilerplate complete. Ready for Unit 2: Authentication, organizations, roles, and row-level security (FR-AUTH-01 to 03).
+- Studio API & Frontend Integration complete for v1.0 Studio-facing modules (`me`, `workspaces`, `assets`, `venues`, `designs`, `portal`).
 
 ## Current Goal
 
-- Start local Supabase (`npx supabase start`), configure `.env` / `.env.local`, and implement the initial `organizations` / `organization_members` migration and auth flow.
+- Apply `supabase/migrations/20261212000001_init_studio_schema.sql` once local Docker/Supabase is started, then add remaining CRM (`clients`, `projects`, `events`) and `members`/`invitations` UI pages.
 
 ## Completed
 
 - Product vision written (`VowSpace.docx`)
 - SRS v1.0 (MVP) drafted, dated December 5, 2026
 - Context files cleaned up, confirmed (removing `(Proposed)` marks), and aligned to SRS v1.0 monorepo
-- Unit 1 — Monorepo boilerplate setup:
-  - Root npm workspaces + Turborepo (`package.json`, `turbo.json`, `.gitignore`, `.env.example`)
-  - Frontend (`apps/web`): Next.js 16.5.1, TypeScript strict mode, Tailwind CSS v4, shadcn/ui, VowSpace light + `[data-theme="studio"]` tokens, Fraunces/Geist fonts, Three.js / React Three Fiber / Drei, Zustand, Supabase SSR helpers, Zod, Lucide icons, `proxy.ts`, `units.ts`, `api.ts`, and feature directories
-  - Shared types (`packages/api-types`): OpenAPI TypeScript generation verified against FastAPI
-  - Backend (`apps/api`): Python 3.12 + `uv`, FastAPI, Pydantic v2 (`ApiResponse`/`ErrorResponse`), Ruff, Pytest, `GET /health`
-  - Supabase CLI initialized (`supabase/config.jsonc`, `supabase/migrations/`)
+- Unit 1 — Monorepo boilerplate setup (`apps/web`, `apps/api`, `packages/api-types`, `supabase/`)
+- Unit 2/3/4/5/6/9 (Studio slice) — Backend & Frontend integration:
+  - Supabase SQL schema & RLS migration (`supabase/migrations/20261212000001_init_studio_schema.sql`) covering `organizations`, `organization_members`, `clients`, `projects`, `events`, `asset_categories`, `assets`, `venues`, `designs`, `client_share_links`, `approvals`, and private storage bucket `vowspace-assets`
+  - FastAPI JWT auth (`Authorization: Bearer <token>`), `X-Workspace-Id` membership & `require_role(...)` enforcement, and consistent `{ data } / { error }` envelopes
+  - Implemented studio endpoints from `ENDPOINTS.md`: `/me`, `/workspaces`, `/asset-categories`, `/assets` (including signed `.glb` upload + `glTF` magic bytes check + thumbnail URL), `/venues`, `/events/{id}/designs`, `/designs/{id}/scene`, `/designs/{id}/share-links`, `/share-links/{id}`, and public `/portal/{token}` + `/portal/{token}/approve` (with 5-attempt PIN lockout & immutable audit trail)
+  - Regenerated `@vowspace/api-types` (`packages/api-types/src/schema.d.ts`) from FastAPI OpenAPI
+  - Wired Studio UI (`Save`, `.glb` Upload, `Share with Client` modal) + `/portal/[token]` Client Portal view with local fallback when unauthenticated/offline
 
 ## In Progress
 
@@ -73,4 +74,5 @@ Confirmed build order (requirement IDs from `VowSpace SRS v1.0 (MVP)`):
 - Sources read: the SRS PDF (all 15 pages) and `VowSpace.docx`.
 - Differences from the first draft of these files: shadcn/ui instead of Radix UI, no Celery/Redis, no photo-to-3D, no quotations, and a different build order.
 - Added packages during boilerplate setup (justified by `architecture.md` and `ui-context.md`): `turbo`, `supabase`, `openapi-typescript`, `three`, `@react-three/fiber`, `@react-three/drei`, `zustand`, `@supabase/supabase-js`, `@supabase/ssr`, `zod`, `lucide-react`, `shadcn`, `class-variance-authority`, `tw-animate-css`, `fastapi`, `uvicorn[standard]`, `pydantic-settings`, `pyjwt[crypto]`, `httpx`, `ruff`, `pytest`.
+- Added self-hosted font packages (`@fontsource/alata`, `@fontsource/instrument-sans`, `@fontsource/spline-sans-mono`) so Next.js production builds do not depend on live Google Fonts fetches, and implemented the 4-column 3D Decoration Studio + Photo-to-3D Studio UI design in `apps/web/src/features/editor/` and `apps/web/src/three/`.
 - Context files confirmed and aligned with SRS v1.0: removed Celery/Redis/worker, photo-to-3D AI providers, and `quotes/` from `SETUP.md`; confirmed monorepo layout (`apps/web`, `apps/api`, `packages/api-types`), CSS tokens, typography, and code standards.
